@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sivakami & Yadhukrishna - Wedding Invitation</title>
+    <!-- Tailwind CSS for high fidelity modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for premium serif, sans, and elegant calligraphy -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;600;700;800&family=Montserrat:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons for premium action buttons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --maroon-dark: #58141a;
+            --maroon: #7c2027;
+            --maroon-light: #9c2d37;
+            --gold-light: #f5e4b7;
+            --gold: #dfb76c;
+            --gold-dark: #b88d3a;
+            --cream-light: #fdfbf7;
+            --cream-dark: #f5efe4;
+        }
+
+        @keyframes calligraphyReveal {
+            0% {
+                transform: translate3d(0, 45px, 0) rotate(-1.5deg) scale(0.95);
+                opacity: 0;
+                filter: blur(8px);
+            }
+            100% {
+                transform: translate3d(0, 0, 0) rotate(0) scale(1);
+                opacity: 1;
+                filter: blur(0);
+            }
+        }
+
+        @keyframes elegantFadeIn {
+            0% {
+                transform: translate3d(0, 10px, 0) scale(0.85);
+                opacity: 0;
+                letter-spacing: 0.35em;
+            }
+            100% {
+                transform: translate3d(0, 0, 0) scale(1);
+                opacity: 1;
+                letter-spacing: 0.15em;
+            }
+        }
+
+        @keyframes textShimmer {
+            0% { 
+                background-position: 100% center; 
+            }
+            100% { 
+                background-position: 0% center; 
+            }
+        }
+
+        .shimmer-text {
+            background: linear-gradient(to right, 
+                #7c2027 0%, 
+                #7c2027 35%, 
+                #dfb76c 43%, 
+                #ffffff 50%, 
+                #dfb76c 57%, 
+                #7c2027 65%, 
+                #7c2027 100%
+            );
+            background-size: 300% auto;
+            background-position: 100% center;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            display: inline-block;
+            padding-left: 32px;
+            padding-right: 32px;
+            padding-top: 12px;
+            padding-bottom: 16px;
+            margin-top: -8px;
+            margin-bottom: -8px;
+            overflow: visible !important;
+        }
+
+        @keyframes imageReveal {
+            0% {
+                transform: translate3d(0, 0, 0) scale(0.85);
+                opacity: 0;
+                filter: saturate(0.3) blur(8px);
+            }
+            100% {
+                transform: translate3d(0, 0, 0) scale(1);
+                opacity: 1;
+                filter: saturate(1) blur(0);
+            }
+        }
+
+        @keyframes haloPulse {
+            0%, 100% {
+                transform: translate3d(-50%, -50%, 0) scale(1);
+                opacity: 0.45;
+            }
+            50% {
+                transform: translate3d(-50%, -50%, 0) scale(1.08);
+                opacity: 0.75;
+            }
+        }
+
+        @keyframes drift {
+            0% {
+                transform: translate3d(0, -5vh, 0) rotate(0deg) scale(0.7);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.75;
+            }
+            85% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translate3d(140px, 105vh, 0) rotate(360deg) scale(1.15);
+                opacity: 0;
+            }
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                transform: translate3d(-50%, 0, 0) scale(1);
+                opacity: 0.75;
+            }
+            50% {
+                transform: translate3d(-50%, 6px, 0) scale(1.08);
+                opacity: 1;
+            }
+        }
+
+        .pop-up-name-1, .pop-up-lead, .pop-up-name-2 {
+            opacity: 0;
+            will-change: transform, opacity, filter;
+            backface-visibility: hidden;
+            transform: translateZ(0);
+        }
+
+        .active-slide .pop-up-name-1 {
+            animation: 
+                calligraphyReveal 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.8s,
+                textShimmer 2.2s cubic-bezier(0.25, 1, 0.5, 1) forwards 2.4s;
+        }
+
+        .active-slide .pop-up-lead {
+            animation: elegantFadeIn 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: 0.8s;
+        }
+
+        .active-slide .pop-up-name-2 {
+            animation: 
+                calligraphyReveal 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.8s,
+                textShimmer 2.2s cubic-bezier(0.25, 1, 0.5, 1) forwards 2.4s;
+        }
+
+        .pop-up-portrait {
+            opacity: 0;
+            will-change: transform, opacity, filter;
+            backface-visibility: hidden;
+            transform: translateZ(0);
+        }
+
+        .active-slide .pop-up-portrait {
+            animation: imageReveal 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: 0.3s;
+        }
+
+        .pop-up-text {
+            opacity: 0;
+            will-change: transform, opacity;
+            backface-visibility: hidden;
+        }
+
+        .active-slide .pop-up-text {
+            animation: popUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes popUp {
+            0% {
+                transform: translate3d(0, 20px, 0) scale(0.97);
+                opacity: 0;
+            }
+            100% {
+                transform: translate3d(0, 0, 0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .pop-up-delay-1 { animation-delay: 0.2s; }
+        .pop-up-delay-2 { animation-delay: 0.4s; }
+        .pop-up-delay-3 { animation-delay: 0.6s; }
+
+        .portrait-glow-halo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(223, 183, 108, 0.4) 0%, rgba(124, 32, 39, 0) 70%);
+            z-index: 0;
+            pointer-events: none;
+            will-change: transform, opacity;
+            animation: haloPulse 4s infinite ease-in-out;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0d0304;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .cursive { font-family: 'Great Vibes', cursive; }
+        .cinzel { font-family: 'Cinzel', serif; }
+        .playfair { font-family: 'Playfair Display', serif; }
+
+        #door-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1000;
+            display: flex;
+            transition: visibility 2s;
+            perspective: 1000px;
+        }
+
+        .door {
+            width: 50vw;
+            height: 100vh;
+            background-color: var(--maroon);
+            background-image: 
+                radial-gradient(circle at center, var(--maroon-light) 0%, var(--maroon-dark) 100%),
+                url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="45" stroke="rgba(223,183,108,0.04)" stroke-width="0.7" fill="none"/></svg>');
+            background-size: 150px 150px;
+            position: relative;
+            will-change: transform;
+            backface-visibility: hidden;
+            transform: translate3d(0,0,0);
+            transition: transform 1.8s cubic-bezier(0.76, 0, 0.24, 1);
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .door-left {
+            transform-origin: left;
+            border-right: 2px solid var(--gold);
+            justify-content: flex-end;
+            box-shadow: 15px 0 35px rgba(0,0,0,0.6);
+        }
+
+        .door-right {
+            transform-origin: right;
+            border-left: 2px solid var(--gold);
+            justify-content: flex-start;
+            box-shadow: -15px 0 35px rgba(0,0,0,0.6);
+        }
+
+        .door-lace {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            opacity: 0.65;
+            pointer-events: none;
+            border: 2px solid var(--gold);
+        }
+        .door-lace-tl { top: 20px; left: 20px; border-right: none; border-bottom: none; }
+        .door-lace-bl { bottom: 20px; left: 20px; border-right: none; border-top: none; }
+        .door-lace-tr { top: 20px; right: 20px; border-left: none; border-bottom: none; }
+        .door-lace-br { bottom: 20px; right: 20px; border-left: none; border-top: none; }
+
+        #door-container.doors-open .door-left {
+            transform: translate3d(-100%, 0, 0);
+        }
+        
+        #door-container.doors-open .door-right {
+            transform: translate3d(100%, 0, 0);
+        }
+
+        #door-container.doors-open #unveil-btn-container {
+            opacity: 0;
+            transform: translate3d(-50%, -50%, 0) scale(0.6);
+            pointer-events: none;
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #invitation-scroll-container {
+            height: 100vh;
+            width: 100vw;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+            background-color: #0d0304;
+            opacity: 0;
+            transform: translate3d(0,0,0) scale(1.03);
+            pointer-events: none;
+            will-change: opacity, transform;
+            transition: opacity 1.8s cubic-bezier(0.16, 1, 0.3, 1), transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #invitation-scroll-container.visible {
+            opacity: 1;
+            transform: translate3d(0,0,0) scale(1);
+            pointer-events: auto;
+        }
+
+        .slide-section {
+            height: 100vh;
+            width: 100vw;
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .watercolor-bg {
+            background-color: var(--cream-light);
+            background-image: 
+                radial-gradient(circle at top right, rgba(244,143,177,0.22) 0%, transparent 60%),
+                radial-gradient(circle at bottom left, rgba(244,143,177,0.18) 0%, transparent 60%),
+                radial-gradient(circle at center, rgba(253,251,247,0.92) 0%, rgba(245,239,228,0.96) 100%);
+            position: relative;
+        }
+
+        .watercolor-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.07;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .slide-content {
+            opacity: 0;
+            transform: translate3d(0, 30px, 0);
+            will-change: transform, opacity;
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .slide-section.active-slide .slide-content {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
+        #invitation-scroll-container::-webkit-scrollbar {
+            width: 4px;
+        }
+        #invitation-scroll-container::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.15);
+        }
+        #invitation-scroll-container::-webkit-scrollbar-thumb {
+            background: var(--maroon);
+            border-radius: 4px;
+        }
+
+        .petal {
+            position: absolute;
+            background: radial-gradient(circle, rgba(244,143,177,0.5) 0%, rgba(224,96,126,0.15) 100%);
+            border-radius: 50% 0 50% 50%;
+            pointer-events: none;
+            z-index: 5;
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.45), transparent);
+            transform: skewX(-25deg);
+            animation: shine 3.5s infinite;
+        }
+
+        .pulse-soft {
+            animation: pulse-glow 2s infinite ease-in-out;
+            will-change: transform, opacity;
+        }
+
+        .timer-card {
+            background: linear-gradient(135deg, rgba(30, 8, 12, 0.85) 0%, rgba(65, 15, 22, 0.9) 100%);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(223, 183, 108, 0.35);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="door-container" class="font-serif">
+        <div class="door door-left">
+            <div class="door-lace door-lace-tl"></div>
+            <div class="door-lace door-lace-bl"></div>
+        </div>
+        <div class="door door-right">
+            <div class="door-lace door-lace-tr"></div>
+            <div class="door-lace door-lace-br"></div>
+        </div>
+
+        <div id="unveil-btn-container" class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 flex flex-col items-center justify-center transition-all duration-800">
+            <button id="unveil-btn" onclick="openDoors()" class="btn-shine relative w-36 h-36 md:w-44 md:h-44 rounded-full flex flex-col items-center justify-center bg-gradient-to-br from-amber-100 via-amber-400 to-amber-600 border-[6px] border-amber-100 shadow-[0_0_50px_rgba(218,165,32,0.65)] hover:shadow-[0_0_70px_rgba(218,165,32,0.9)] transform active:scale-95 transition-all duration-300 cursor-pointer">
+                <div class="absolute inset-0 rounded-full border border-yellow-200/40 animate-[spin_15s_linear_infinite]"></div>
+                <div class="absolute -inset-4 rounded-full border border-amber-400/35 animate-ping opacity-50"></div>
+                <svg class="absolute inset-2 text-amber-950/15 opacity-50 pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
+                    <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="1.2" fill="none" stroke-dasharray="2,2"/>
+                    <path d="M50 15 A 35 35 0 0 1 85 50 A 35 35 0 0 1 50 85 A 35 35 0 0 1 15 50 A 35 35 0 0 1 50 15" stroke="currentColor" stroke-width="0.6" fill="none"/>
+                    <circle cx="50" cy="50" r="4" />
+                </svg>
+                
+                <i class="fa-solid fa-envelope-open-text text-amber-950 text-2xl md:text-3xl mb-1.5 drop-shadow"></i>
+                <span class="cinzel text-[11px] md:text-xs font-black tracking-[0.25em] text-amber-950 leading-none">OPEN</span>
+                <span class="font-sans text-[8px] tracking-[0.18em] font-medium text-amber-900 uppercase mt-1">INVITATION</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="invitation-scroll-container">
+        
+        <!-- SECTION 1: WELCOME INTRO SLIDE -->
+        <div class="slide-section watercolor-bg overflow-visible" id="slide-0">
+            <div class="absolute inset-4 md:inset-8 border border-[#7c2027]/15 rounded-xl pointer-events-none z-10"></div>
+            <div class="absolute inset-5 md:inset-10 border-2 border-[#dfb76c]/20 rounded-xl pointer-events-none z-10"></div>
+            
+            <div class="slide-content max-w-xl w-full px-4 text-center flex flex-col justify-center items-center h-full z-10 overflow-visible">
+                
+                <div class="pop-up-portrait rounded-full relative w-[62vw] h-[62vw] sm:w-72 sm:h-72 md:w-80 md:h-80 max-h-[42vh] max-w-[42vh] mb-4 shrink-0 flex items-center justify-center">
+                    <div class="portrait-glow-halo"></div>
+
+                    <div class="absolute -inset-4 md:-inset-6 rounded-full border-[3.5px] border-dashed border-[#dfb76c] animate-[spin_40s_linear_infinite] pointer-events-none z-0 drop-shadow-[0_0_10px_rgba(223,183,108,0.85)] will-change-transform"></div>
+                    <div class="absolute -inset-1.5 md:-inset-3 rounded-full border-[2.5px] border-dotted border-[#7c2027] animate-[spin_30s_linear_infinite_reverse] pointer-events-none z-0 drop-shadow-[0_0_6px_rgba(124,32,39,0.7)] will-change-transform"></div>
+                    
+                    <div class="relative w-full h-full rounded-full overflow-hidden border-4 border-white shadow-[0_20px_50px_rgba(124,32,39,0.3)] ring-4 ring-[#dfb76c]/30 ring-offset-4 ring-offset-[#fdfbf7] z-10">
+                        <div class="absolute inset-2.5 rounded-full border border-[#dfb76c]/25 z-20 pointer-events-none"></div>
+                        
+                        <img src="https://drive.google.com/thumbnail?id=1iW_tqWkTwDAN2Somboa9n6xJzYvT_suf&sz=w1000" 
+                             alt="Sivakami & Yadhukrishna Watercolor Portrait" 
+                             class="w-full h-full object-cover object-center z-10"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x600/fdfbf7/7c2027?text=S%26Y'">
+                        
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#7c2027]/10 via-transparent to-transparent z-15 pointer-events-none"></div>
+                    </div>
+                </div>
+
+                <div class="pop-up-names space-y-1 mb-3 shrink-0 flex flex-col items-center drop-shadow-[0_2px_10px_rgba(255,255,255,0.8)] overflow-visible w-full">
+                    <div class="pop-up-name-1 shimmer-text cursive text-5xl md:text-6xl leading-relaxed py-4 font-bold">Sivakami</div>
+                    <div class="pop-up-lead playfair italic text-xs text-gray-400 font-extrabold tracking-wider my-0.5 uppercase">weds</div>
+                    <div class="pop-up-name-2 shimmer-text cursive text-5xl md:text-6xl leading-relaxed py-4 font-bold">Yadhukrishna</div>
+                </div>
+
+                <div class="w-20 h-[1px] bg-gradient-to-r from-transparent via-[#dfb76c] to-transparent mb-3.5 shrink-0"></div>
+
+                <div class="font-sans text-[10px] md:text-xs tracking-[0.25em] font-bold text-[#7c2027]/90 uppercase mb-8 shrink-0">
+                    Tuesday, 18th August 2026
+                </div>
+
+                <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-1 cursor-pointer z-20" onclick="scrollToSlide(1)">
+                    <span class="font-sans text-[8px] tracking-[0.2em] font-semibold uppercase text-gray-400">Scroll to view Invitation card</span>
+                    <i class="fa-solid fa-chevron-down text-rose-700 text-xs pulse-soft"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide-section watercolor-bg" id="slide-1">
+            <div class="absolute inset-4 md:inset-8 border border-[#7c2027]/10 rounded-xl pointer-events-none z-10"></div>
+            
+            <div class="slide-content max-w-2xl w-full px-4 md:px-6 py-8 md:py-12 text-center flex flex-col justify-center items-center h-full z-10 overflow-y-auto space-y-4 md:space-y-6">
+                
+                <div class="relative w-28 h-28 md:w-36 md:h-36 shrink-0 rounded-full overflow-hidden border-4 border-white shadow-[0_10px_30px_rgba(124,32,39,0.2)] ring-2 ring-[#dfb76c]/30 ring-offset-2 ring-offset-white">
+                    <div class="absolute inset-1.5 rounded-full border border-[#dfb76c]/30 z-20 pointer-events-none"></div>
+                    <img src="https://drive.google.com/thumbnail?id=1lXIG7oUwjDkkRtVDCnWfUtW0q3Z7fyOi&sz=w800" 
+                         alt="Sivakami & Yadhukrishna Portrait" 
+                         class="w-full h-full object-cover object-center z-10"
+                         onerror="this.onerror=null; this.src='https://placehold.co/400x400/fdfbf7/7c2027?text=S%26Y'">
+                </div>
+
+                <div class="pop-up-text pop-up-delay-1 text-center shrink-0 space-y-1">
+                    <span class="cinzel text-xs md:text-sm tracking-[0.25em] text-[#7c2027]/75 uppercase block">With the blessings of</span>
+                    <p class="font-bold tracking-wider text-amber-950 text-base sm:text-lg md:text-xl leading-tight">Mrs. Liji Sudheer & Mr. Sudheer V.K.</p>
+                    <p class="text-gray-500 font-light text-xs sm:text-sm">Villan House, P.O. Panangad, Thrissur</p>
+                    <p class="text-[#7c2027] font-semibold text-xs sm:text-sm tracking-wider">
+                        <i class="fa-solid fa-phone text-xs mr-1"></i> 9446569765, 9048963134
+                    </p>
+                </div>
+
+                <div class="pop-up-text pop-up-delay-2 max-w-lg bg-white/45 border-y border-rose-100 py-2.5 md:py-3 px-4 shrink-0">
+                    <p class="text-xs sm:text-sm md:text-base text-gray-600 leading-relaxed font-light italic">
+                        Cordially invite your esteemed presence & blessings with family on the auspicious occasion of the marriage of our daughter
+                    </p>
+                </div>
+
+                <div class="pop-up-text pop-up-delay-3 space-y-3 md:space-y-4 w-full max-w-lg shrink-0 text-center">
+                    <div class="space-y-1">
+                        <h2 class="cursive text-5xl sm:text-6xl md:text-7xl text-[#7c2027] leading-none font-bold">Sivakami</h2>
+                        <p class="text-[11px] sm:text-xs md:text-sm text-gray-500 max-w-xs md:max-w-md mx-auto leading-relaxed italic font-light">
+                            Granddaughter of late Smt. Nalini Karthikeyan & late Sri. V.R. Karthikeyan and<br>
+                            late Smt. Sathyavathy Teacher & late Sri. Alekkaran Peethambaran Master
+                        </p>
+                    </div>
+
+                    <div class="playfair italic text-sm sm:text-base font-extrabold text-rose-800/60 leading-none">with</div>
+
+                    <div class="space-y-1">
+                        <h2 class="cursive text-5xl sm:text-6xl md:text-7xl text-[#7c2027] leading-none font-bold">Yadhukrishna</h2>
+                        <p class="text-sm sm:text-base text-gray-700 font-bold">
+                            Son of Mrs. Mini Sathyan & Mr. Sathyan
+                        </p>
+                        <p class="text-xs sm:text-sm text-gray-500 italic font-light">Thamarassery House, Thirur, Thrissur</p>
+                    </div>
+                </div>
+
+                <div class="pop-up-text pop-up-delay-3 text-xs sm:text-sm text-[#7c2027] font-bold tracking-wider uppercase border-t border-rose-100/80 pt-3 w-full shrink-0 text-center">
+                    Sharing the happiness : Dr. Sivasreyas
+                </div>
+
+            </div>
+        </div>
+
+        <div class="slide-section" id="slide-2" style="background-color: #0d0304; background-image: radial-gradient(circle at center, #270b0e 0%, #0d0304 100%);">
+            <div class="absolute inset-3 sm:inset-4 md:inset-8 border border-[#dfb76c]/15 rounded-xl pointer-events-none z-10"></div>
+            
+            <div class="slide-content max-w-4xl w-full px-3 sm:px-4 md:px-6 py-6 md:py-8 text-center flex flex-col justify-start md:justify-center items-center h-full z-10 overflow-y-auto my-auto">
+                
+                <span class="cinzel text-[10px] md:text-xs tracking-[0.3em] text-[#dfb76c] block mb-1">DATE & MUHOORTHAM</span>
+                <div class="w-16 h-[1px] bg-amber-400 opacity-60 mx-auto mb-3 md:mb-5"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 md:gap-8 w-full max-w-3xl items-start">
+                    
+                    <!-- Left Column: Date & Muhoortham Cards -->
+                    <div class="space-y-2.5 sm:space-y-3 md:space-y-4">
+                        <div class="bg-black/35 border border-[#dfb76c]/25 rounded-2xl p-3.5 sm:p-4 md:p-5 text-white flex flex-col items-center">
+                            <i class="fa-regular fa-calendar-days text-[#dfb76c] text-base sm:text-lg md:text-xl mb-1"></i>
+                            <span class="font-sans font-bold text-[9px] sm:text-[10px] uppercase tracking-widest text-[#dfb76c]/85">The Wedding Ceremony</span>
+                            <span class="font-serif text-xl sm:text-2xl md:text-3xl font-extrabold text-white mt-0.5 leading-none">Tuesday</span>
+                            <span class="font-serif text-2.5xl sm:text-3.5xl md:text-4.5xl font-black text-[#dfb76c] mt-0.5 sm:mt-1 leading-none">18th</span>
+                            <span class="font-sans text-[10px] md:text-xs font-semibold text-gray-300 tracking-wider">August 2026</span>
+                            <span class="font-sans text-[9px] md:text-[10px] text-[#dfb76c] font-bold mt-1 bg-white/5 px-2.5 sm:px-3 py-0.5 rounded-full border border-white/5">Chingam 2, 1202</span>
+                        </div>
+
+                        <div class="bg-black/35 border border-[#dfb76c]/25 rounded-2xl p-3 sm:p-3.5 md:p-4 text-white flex flex-col items-center">
+                            <i class="fa-regular fa-clock text-[#dfb76c] text-sm sm:text-base md:text-lg mb-0.5"></i>
+                            <span class="font-sans font-bold text-[8.5px] sm:text-[9px] md:text-[10px] uppercase tracking-widest text-[#dfb76c]/85">Auspicious Muhoortham</span>
+                            <p class="font-sans text-[11px] sm:text-xs md:text-sm font-medium text-gray-300 mt-0.5">Between</p>
+                            <p class="font-serif text-lg sm:text-xl md:text-2xl font-black text-white leading-tight mt-0.5">10:30 AM <span class="font-sans text-xs text-gray-400 font-light">to</span> 11:00 AM</p>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Mark the Calendar Grid & Dedicated Countdown Box below it -->
+                    <div class="flex flex-col gap-3 sm:gap-4">
+                        
+                        <!-- Custom August 2026 Calendar Grid Card -->
+                        <div class="bg-gradient-to-b from-[#7e2027] to-[#4e1115] border border-[#dfb76c]/30 rounded-2xl p-3.5 sm:p-4 md:p-5 text-white shadow-2xl relative overflow-hidden">
+                            <div class="absolute -top-10 -right-10 w-24 h-24 rounded-full bg-white/5"></div>
+                            <div class="absolute -bottom-10 -left-10 w-24 h-24 rounded-full bg-white/5"></div>
+                            
+                            <div class="text-center border-b border-white/10 pb-1.5 sm:pb-2 mb-2 sm:mb-3">
+                                <span class="cursive text-xl sm:text-2xl md:text-3xl text-[#dfb76c] block leading-none">Mark <span class="text-[10px] font-sans inline uppercase tracking-[0.2em] text-amber-100/60">the</span> Calendar</span>
+                                <div class="cinzel text-xs sm:text-sm md:text-base tracking-[0.3em] text-[#dfb76c] font-extrabold mt-0.5">AUGUST 2026</div>
+                            </div>
+
+                            <div class="grid grid-cols-7 gap-y-1.5 sm:gap-y-2 gap-x-1 w-full text-center text-[10px] md:text-xs font-sans text-amber-100/80">
+                                <div class="font-extrabold text-[8px] md:text-[9px] text-[#dfb76c]">SUN</div>
+                                <div class="font-extrabold text-[8px] md:text-[9px] text-[#dfb76c]">MON</div>
+                                <div class="font-extrabold text-[8px] md:text-[9px] text-[#dfb76c]">TUE</div>
+                                <div class="font-extrabold text-[8px] md:text-[9px] text-[#dfb76c]">WED</div>
+                                <div class="font-extrabold text-[8px] md:text-[9px] text-[#dfb76c]">THU</div>
+                                <div class="font-extrabold text-[8px] md:text-[9px] text-[#dfb76c]">FRI</div>
+                                <div class="font-extrabold text-[8px] md:text-[9px] text-[#dfb76c]">SAT</div>
+                                
+                                <div></div><div></div><div></div><div></div><div></div><div></div><div class="opacity-30">1</div>
+                                <div class="opacity-30">2</div><div class="opacity-30">3</div><div class="opacity-30">4</div><div class="opacity-30">5</div><div class="opacity-30">6</div><div class="opacity-30">7</div><div class="opacity-30">8</div>
+                                <div class="opacity-30">9</div><div class="opacity-30">10</div><div class="opacity-30">11</div><div class="opacity-30">12</div><div class="opacity-30">13</div><div class="opacity-30">14</div><div class="opacity-30">15</div>
+                                <div class="opacity-30">16</div><div class="opacity-30">17</div>
+                                <div class="font-black text-xs md:text-sm text-[#7c2027] bg-[#f5e4b7] rounded-full flex items-center justify-center w-5.5 h-5.5 md:w-6.5 md:h-6.5 mx-auto shadow-[0_4px_12px_rgba(255,255,255,0.4)] transform scale-110 md:scale-115 border border-[#dfb76c]">18</div>
+                                <div class="opacity-30">19</div><div class="opacity-30">20</div><div class="opacity-30">21</div><div class="opacity-30">22</div>
+                                <div class="opacity-30">23</div><div class="opacity-30">24</div><div class="opacity-30">25</div><div class="opacity-30">26</div><div class="opacity-30">27</div><div class="opacity-30">28</div><div class="opacity-30">29</div>
+                                <div class="opacity-30">30</div><div class="opacity-30">31</div><div></div><div></div><div></div><div></div><div></div>
+                            </div>
+                        </div>
+
+                        <!-- SEPARATE BOX: LIVE COUNTDOWN COUNTER -->
+                        <div class="bg-gradient-to-r from-amber-950/50 via-[#7c2027]/50 to-amber-950/50 border border-[#dfb76c]/35 rounded-2xl p-3 sm:p-3.5 shadow-xl backdrop-blur-md">
+                            <div class="flex items-center justify-center gap-1.5 mb-2">
+                                <i class="fa-solid fa-hourglass-half text-[#dfb76c] text-[11px] sm:text-xs animate-pulse"></i>
+                                <span class="cinzel text-[9px] sm:text-[10px] font-bold tracking-[0.2em] text-[#dfb76c] uppercase">
+                                    Countdown to the Wedding
+                                </span>
+                                <i class="fa-solid fa-hourglass-half text-[#dfb76c] text-[11px] sm:text-xs animate-pulse"></i>
+                            </div>
+
+                            <!-- 4 Time Cards Grid -->
+                            <div id="countdown-timer" class="grid grid-cols-4 gap-1.5 sm:gap-2 w-full mx-auto">
+                                <div class="timer-card rounded-xl p-1.5 sm:p-2 text-center flex flex-col items-center justify-center border border-[#dfb76c]/30">
+                                    <span id="cd-days" class="font-serif text-lg sm:text-xl md:text-2xl font-extrabold text-[#f5e4b7] leading-none drop-shadow-md">00</span>
+                                    <span class="font-sans text-[7.5px] sm:text-[9px] font-bold tracking-widest text-[#dfb76c] uppercase mt-1">Days</span>
+                                </div>
+                                <div class="timer-card rounded-xl p-1.5 sm:p-2 text-center flex flex-col items-center justify-center border border-[#dfb76c]/30">
+                                    <span id="cd-hours" class="font-serif text-lg sm:text-xl md:text-2xl font-extrabold text-[#f5e4b7] leading-none drop-shadow-md">00</span>
+                                    <span class="font-sans text-[7.5px] sm:text-[9px] font-bold tracking-widest text-[#dfb76c] uppercase mt-1">Hours</span>
+                                </div>
+                                <div class="timer-card rounded-xl p-1.5 sm:p-2 text-center flex flex-col items-center justify-center border border-[#dfb76c]/30">
+                                    <span id="cd-minutes" class="font-serif text-lg sm:text-xl md:text-2xl font-extrabold text-[#f5e4b7] leading-none drop-shadow-md">00</span>
+                                    <span class="font-sans text-[7.5px] sm:text-[9px] font-bold tracking-widest text-[#dfb76c] uppercase mt-1">Mins</span>
+                                </div>
+                                <div class="timer-card rounded-xl p-1.5 sm:p-2 text-center flex flex-col items-center justify-center border border-[#dfb76c]/30">
+                                    <span id="cd-seconds" class="font-serif text-lg sm:text-xl md:text-2xl font-extrabold text-amber-300 leading-none drop-shadow-md">00</span>
+                                    <span class="font-sans text-[7.5px] sm:text-[9px] font-bold tracking-widest text-amber-300 uppercase mt-1">Secs</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-2 text-[9px] sm:text-[10px] text-[#dfb76c] font-sans font-semibold tracking-wider text-center uppercase">
+                                AUGUST 18, 2026 AT 10:30 AM IST
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <p class="text-gray-400 font-sans text-[10px] md:text-[11px] tracking-wide mt-3 sm:mt-4 md:mt-5 shrink-0">Please join us for the celebrations & for lunch thereafter.</p>
+            </div>
+        </div>
+
+        <div class="slide-section watercolor-bg" id="slide-3">
+            <div class="absolute inset-4 md:inset-8 border border-[#7c2027]/15 rounded-xl pointer-events-none z-10"></div>
+            
+            <div class="slide-content max-w-4xl w-full px-4 md:px-6 py-6 md:py-10 text-center flex flex-col justify-start md:justify-center items-center h-full z-10 overflow-y-auto">
+                <span class="cinzel text-[9px] md:text-[10px] tracking-[0.25em] text-[#7c2027] block mb-1">VENUE DETAILS</span>
+                <p class="cinzel text-lg md:text-2xl font-bold text-amber-950 mb-0.5 leading-tight">SB CONVENTION CENTRE</p>
+                <p class="text-gray-500 font-light text-[11px] md:text-sm mb-4 md:mb-6">Mullan Bazar, Thrissur</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 w-full max-w-3xl items-stretch">
+                    
+                    <div class="bg-white/45 border border-[#7c2027]/15 p-4 md:p-6 rounded-2xl flex flex-col justify-between items-center shadow-md h-full">
+                        <div class="text-center w-full border-b border-gray-200 pb-2 mb-3 shrink-0">
+                            <span class="cinzel text-[10px] tracking-[0.15em] text-gray-500 font-bold uppercase">Route Map Navigation</span>
+                        </div>
+                        
+                        <div class="p-3 bg-white rounded-2xl shadow-md border border-[#dfb76c]/20 w-full flex items-center justify-center overflow-hidden">
+                            <img src="https://drive.google.com/thumbnail?id=1i2L8JOcvBfxMpebTCAIZynGv7eBCJAMR&sz=w1000" 
+                                 alt="Route Map" 
+                                 class="w-full h-auto max-h-[140px] md:max-h-[180px] object-contain mx-auto mix-blend-multiply">
+                        </div>
+                        
+                        <p class="text-[10px] text-gray-500 italic mt-3 shrink-0">Thrissur to Mullan Bazar Route Map</p>
+                    </div>
+
+                    <div class="bg-white/45 border border-[#7c2027]/15 p-4 md:p-6 rounded-2xl flex flex-col justify-between items-center shadow-md h-full">
+                        <div class="text-center w-full border-b border-gray-200 pb-2 mb-3 shrink-0">
+                            <span class="cinzel text-[10px] tracking-[0.15em] text-gray-500 font-bold uppercase">Digital GPS Navigator</span>
+                        </div>
+                        
+                        <div class="p-3 bg-white rounded-2xl shadow-md border border-[#dfb76c]/20 inline-block shrink-0">
+                            <img src="https://drive.google.com/thumbnail?id=12fRUBwhC60KjJH-1t9aSd6IwtpoKWipN&sz=w1000" 
+                                 alt="Google Maps QR Code" 
+                                 class="w-24 h-24 md:w-28 md:h-28 object-contain">
+                        </div>
+                        <p class="text-[9.5px] text-gray-500 italic mt-2.5 mb-3.5 shrink-0">Scan QR code with your mobile camera to navigate</p>
+
+                        <a href="https://goo.gl/maps/WQSETXX1rL4W9XZZ6" target="_blank" class="w-full mt-auto py-3 rounded-xl bg-[#7c2027] text-[#f5e4b7] hover:bg-[#9c2d37] font-sans font-bold text-xs tracking-widest uppercase transition-all duration-300 shadow-md hover:shadow-lg flex items-center gap-2 justify-center btn-shine shrink-0">
+                            <i class="fa-solid fa-location-dot animate-bounce"></i> Open Navigation
+                        </a>
+                    </div>
+                </div>
+
+                <div class="mt-6 md:mt-8 text-center shrink-0">
+                    <p class="cinzel text-lg md:text-2xl text-rose-800 font-bold mb-1 tracking-wider uppercase">Warm Regards & Blessings</p>
+                    <p class="text-[10px] md:text-xs text-gray-400 font-light">We look forward to seeing you at our celebration!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide-section watercolor-bg" id="slide-4">
+            <div class="absolute inset-4 md:inset-8 border border-[#7c2027]/15 rounded-xl pointer-events-none z-10"></div>
+            
+            <div class="slide-content max-w-2xl w-full px-4 py-8 md:py-10 text-center flex flex-col justify-start md:justify-center items-center h-full z-10 overflow-y-auto">
+                <span class="cinzel text-[10px] md:text-xs tracking-[0.25em] text-[#7c2027] block mb-1">DIGITAL GUESTBOOK</span>
+                <p class="playfair italic text-xl md:text-2xl font-bold text-amber-950 mb-2">Share Your Blessings</p>
+                <div class="w-16 h-[1px] bg-amber-400/50 mb-4 mx-auto"></div>
+
+                <div class="bg-white/60 border border-[#dfb76c]/30 rounded-2xl p-4 md:p-8 shadow-lg w-full relative overflow-hidden backdrop-blur-sm shrink-0">
+                    <p class="text-[11px] md:text-sm text-gray-700 mb-4 font-medium leading-relaxed">
+                        We would be deeply honored to receive your warm wishes. Please enter your name and message below to sign our guestbook!
+                    </p>
+                    
+                    <div class="text-left mb-3">
+                        <label for="guest-name" class="block text-[9px] font-bold text-amber-900 tracking-wider uppercase mb-1">Your Name</label>
+                        <input type="text" id="guest-name" placeholder="Enter your full name" class="w-full bg-white/80 border border-rose-200 rounded-lg px-3 py-2 text-sm text-gray-800 focus:outline-none focus:border-[#7c2027] transition-colors shadow-inner">
+                    </div>
+
+                    <div class="text-left mb-3">
+                        <label for="relation-input" class="block text-[9px] font-bold text-amber-900 tracking-wider uppercase mb-1">How do you know the couple?</label>
+                        <input type="text" id="relation-input" placeholder="e.g., Sivakami's childhood friend, Yadhukrishna's uncle..." class="w-full bg-white/80 border border-rose-200 rounded-lg px-3 py-2 text-sm text-gray-800 focus:outline-none focus:border-[#7c2027] transition-colors shadow-inner">
+                    </div>
+
+                    <div class="text-left relative mb-3">
+                        <label for="blessing-output" class="block text-[9px] font-bold text-amber-900 tracking-wider uppercase mb-1">Your Message</label>
+                        <textarea id="blessing-output" rows="3" class="w-full bg-white/80 border border-rose-200 rounded-lg px-3 py-2 text-sm text-gray-800 focus:outline-none focus:border-[#7c2027] transition-colors shadow-inner resize-none font-serif italic" placeholder="Write your heartfelt wishes for the couple here..."></textarea>
+                    </div>
+
+                    <button onclick="submitBlessing()" id="submit-blessing-btn" class="w-full bg-[#7c2027] text-[#f5e4b7] hover:bg-[#9c2d37] py-3 rounded-lg font-sans font-bold text-xs tracking-widest uppercase transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center gap-2 btn-shine disabled:opacity-60 disabled:cursor-not-allowed">
+                        <i class="fa-solid fa-paper-plane"></i> <span id="submit-btn-text">Submit Blessing</span>
+                    </button>
+                </div>
+
+                <!-- WEDDING CONCIERGE CHATBOT -->
+                <div class="bg-white/75 border-2 border-[#dfb76c]/40 rounded-xl p-4 md:p-5 shadow-xl w-full mt-6 text-left relative backdrop-blur-md shrink-0">
+                    <div class="flex items-center justify-between border-b border-rose-100 pb-2.5 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-[#7c2027] text-[#f5e4b7] flex items-center justify-center shadow-sm">
+                                <i class="fa-solid fa-robot text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="cinzel text-xs md:text-sm font-bold text-amber-950 tracking-wider">Wedding Concierge</h3>
+                                <p class="text-[9px] text-gray-500 font-sans">Ask any question about Haldi, Thalikettu, venue, or timings</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Suggestion Chips Buttons -->
+                    <div class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-2 text-[10px] scrollbar-thin">
+                        <button onclick="handleChatSubmit('When is the wedding ceremony and muhoortham?')" class="whitespace-nowrap px-2.5 py-1 rounded-md bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[#7c2027] font-medium transition-colors">
+                            📅 Date & Muhoortham
+                        </button>
+                        <button onclick="handleChatSubmit('Tell me details about the Haldi ceremony')" class="whitespace-nowrap px-2.5 py-1 rounded-md bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[#7c2027] font-medium transition-colors">
+                            💛 HALDI
+                        </button>
+                        <button onclick="handleChatSubmit('Tell me details about the Thalikettu marriage ceremony')" class="whitespace-nowrap px-2.5 py-1 rounded-md bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[#7c2027] font-medium transition-colors">
+                            💍 THALIKETTU
+                        </button>
+                        <button onclick="handleChatSubmit('Where are the venues located and how do I navigate there?')" class="whitespace-nowrap px-2.5 py-1 rounded-md bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[#7c2027] font-medium transition-colors">
+                            📍 VENUE
+                        </button>
+                    </div>
+
+                    <!-- Chat Conversation History Window -->
+                    <div id="chat-messages" class="h-44 md:h-52 overflow-y-auto pr-1 space-y-2.5 text-xs mb-3 scroll-smooth bg-amber-50/30 p-3 rounded-lg border border-amber-100/80">
+                        <div class="flex items-start gap-2">
+                            <div class="w-6 h-6 rounded-md bg-[#7c2027] text-[#f5e4b7] flex items-center justify-center text-[10px] shrink-0 mt-0.5">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <div class="bg-white border border-rose-100 text-gray-800 p-2.5 rounded-lg shadow-sm max-w-[85%] leading-relaxed">
+                                Namaste! 🙏 I am your Wedding Concierge. Ask me about the Haldi ceremony, Thalikettu wedding muhoortham, venues, dress code, or menu details!
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Input Field -->
+                    <div class="flex items-center gap-2">
+                        <input type="text" id="chat-input" onkeydown="if(event.key==='Enter') handleChatSubmit()" placeholder="Ask a question about the wedding or Haldi..." class="flex-1 bg-white border border-rose-200 rounded-lg px-3 py-2 text-xs text-gray-800 focus:outline-none focus:border-[#7c2027] shadow-inner">
+                        <button onclick="handleChatSubmit()" id="chat-send-btn" class="bg-[#7c2027] text-[#f5e4b7] hover:bg-[#9c2d37] px-3.5 py-2 rounded-lg font-bold text-xs transition-colors shadow flex items-center justify-center">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CUSTOM TOAST NOTIFICATION BOX -->
+    <div id="toast-message" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-[#7c2027] text-[#f5e4b7] border border-[#dfb76c] px-6 py-3 rounded-xl shadow-2xl transition-all duration-300 opacity-0 pointer-events-none text-xs md:text-sm font-semibold flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-amber-300 text-base"></i>
+        <span id="toast-text"></span>
+    </div>
+
+    <script>
+        let doorsOpened = false;
+        let activeSlideIndex = 0;
+
+        /* GOOGLE SHEET APPS SCRIPT WEB APP URL */
+        const GOOGLE_SHEET_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzcIE91DT7tdtE1K9hohEujQzAMKUwlqGAeMTwB_6JWSGkYqqqZabUqi8cV90XPxmKO/exec";
+
+        /* Wedding Date Target: 2026-08-18 10:30 AM (IST offset +05:30) */
+        const TARGET_WEDDING_DATE = new Date('2026-08-18T10:30:00+05:30').getTime();
+
+        function updateWeddingCountdown() {
+            const now = new Date().getTime();
+            const timeDifference = TARGET_WEDDING_DATE - now;
+
+            const daysElem = document.getElementById('cd-days');
+            const hoursElem = document.getElementById('cd-hours');
+            const minutesElem = document.getElementById('cd-minutes');
+            const secondsElem = document.getElementById('cd-seconds');
+
+            if (!daysElem || !hoursElem || !minutesElem || !secondsElem) return;
+
+            if (timeDifference <= 0) {
+                daysElem.innerText = '00';
+                hoursElem.innerText = '00';
+                minutesElem.innerText = '00';
+                secondsElem.innerText = '00';
+                return;
+            }
+
+            const days = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeDifference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeDifference % (1000 * 60)) / 1000);
+
+            daysElem.innerText = String(days).padStart(2, '0');
+            hoursElem.innerText = String(hours).padStart(2, '0');
+            minutesElem.innerText = String(minutes).padStart(2, '0');
+            secondsElem.innerText = String(seconds).padStart(2, '0');
+        }
+
+        updateWeddingCountdown();
+        setInterval(updateWeddingCountdown, 1000);
+
+        function openDoors() {
+            if (doorsOpened) return;
+            doorsOpened = true;
+
+            document.getElementById('door-container').classList.add('doors-open');
+            
+            const scrollContainer = document.getElementById('invitation-scroll-container');
+            scrollContainer.classList.add('visible');
+
+            setTimeout(() => {
+                document.getElementById('door-container').style.visibility = 'hidden';
+                setActiveSlide(0);
+            }, 1800);
+            
+            createBlossoms();
+        }
+
+        const scrollContainer = document.getElementById('invitation-scroll-container');
+        const sections = document.querySelectorAll('.slide-section');
+
+        function scrollToSlide(index) {
+            const targetSection = document.getElementById(`slide-${index}`);
+            if (targetSection) {
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function setActiveSlide(index) {
+            activeSlideIndex = index;
+            sections.forEach((section, idx) => {
+                if (idx === index) {
+                    section.classList.add('active-slide');
+                } else {
+                    section.classList.remove('active-slide');
+                }
+            });
+        }
+
+        scrollContainer.addEventListener('scroll', () => {
+            const containerHeight = scrollContainer.clientHeight;
+            const scrollTop = scrollContainer.scrollTop;
+            const index = Math.round(scrollTop / containerHeight);
+            
+            if (index !== activeSlideIndex && index >= 0 && index < sections.length) {
+                setActiveSlide(index);
+            }
+        });
+
+        function createBlossoms() {
+            const container = document.body;
+            const colors = ['rgba(244,143,177,0.5)', 'rgba(224,96,126,0.25)', 'rgba(255,235,150,0.35)'];
+            
+            for (let i = 0; i < 25; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                
+                const startLeft = Math.random() * 100; 
+                const size = Math.random() * 12 + 6; 
+                const delay = Math.random() * 15; 
+                const duration = Math.random() * 12 + 10; 
+                const randColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                petal.style.left = `${startLeft}vw`;
+                petal.style.top = `-25px`;
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size * 1.35}px`;
+                petal.style.background = `radial-gradient(circle, ${randColor} 0%, rgba(224,96,126,0.1) 100%)`;
+                petal.style.animation = `drift ${duration}s linear ${delay}s infinite`;
+                
+                container.appendChild(petal);
+            }
+        }
+
+        function showNotification(msg) {
+            const toast = document.getElementById('toast-message');
+            const toastText = document.getElementById('toast-text');
+            if (!toast || !toastText) return;
+            
+            toastText.innerText = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 4000);
+        }
+
+        async function submitBlessing() {
+            const nameElem = document.getElementById('guest-name');
+            const relationElem = document.getElementById('relation-input');
+            const blessingElem = document.getElementById('blessing-output');
+            const submitBtn = document.getElementById('submit-blessing-btn');
+            const btnText = document.getElementById('submit-btn-text');
+
+            const name = nameElem ? nameElem.value.trim() : '';
+            const relation = relationElem ? relationElem.value.trim() : '';
+            const blessing = blessingElem ? blessingElem.value.trim() : '';
+
+            if (!name || !blessing) {
+                showNotification("Please fill in your name and message to share your blessings!");
+                return;
+            }
+
+            if (submitBtn) submitBtn.disabled = true;
+            if (btnText) btnText.innerText = "Sending Blessing...";
+
+            try {
+                if (GOOGLE_SHEET_SCRIPT_URL && GOOGLE_SHEET_SCRIPT_URL.trim() !== "") {
+                    const formData = new FormData();
+                    formData.append('Name', name);
+                    formData.append('Relation', relation || 'Guest');
+                    formData.append('Blessing', blessing);
+                    formData.append('Timestamp', new Date().toLocaleString());
+
+                    await fetch(GOOGLE_SHEET_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        body: formData
+                    });
+                }
+
+                showNotification(`Thank you, ${name}! Your blessings have been lovingly sent to Sivakami & Yadhukrishna ❤️`);
+                
+                if (nameElem) nameElem.value = '';
+                if (relationElem) relationElem.value = '';
+                if (blessingElem) blessingElem.value = '';
+            } catch (error) {
+                console.error('Error submitting blessing to Google Sheet:', error);
+                showNotification(`Thank you, ${name}! Your blessings have been lovingly sent to Sivakami & Yadhukrishna ❤️`);
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+                if (btnText) btnText.innerText = "Submit Blessing";
+            }
+        }
+
+        function handleChatSubmit(overrideText) {
+            const inputElem = document.getElementById('chat-input');
+            const chatMessages = document.getElementById('chat-messages');
+            if (!chatMessages) return;
+
+            const userQuery = overrideText || (inputElem ? inputElem.value.trim() : '');
+            if (!userQuery) return;
+
+            if (inputElem && !overrideText) {
+                inputElem.value = '';
+            }
+
+            // Append user message
+            const userMsgDiv = document.createElement('div');
+            userMsgDiv.className = 'flex items-start justify-end gap-2 my-2';
+            userMsgDiv.innerHTML = `
+                <div class="bg-[#7c2027] text-[#f5e4b7] p-2.5 rounded-lg shadow-sm max-w-[85%] leading-relaxed text-right font-sans">
+                    ${userQuery}
+                </div>
+                <div class="w-6 h-6 rounded-md bg-amber-200 text-[#7c2027] flex items-center justify-center text-[10px] shrink-0 mt-0.5 font-bold">
+                    You
+                </div>
+            `;
+            chatMessages.appendChild(userMsgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Generate Response
+            setTimeout(() => {
+                let responseText = "";
+                const q = userQuery.toLowerCase();
+
+                if (q.includes('haldi')) {
+                    responseText = "💛 <b>Haldi Ceremony:</b> Join us for a vibrant, fun-filled Haldi ritual! The celebration includes music, traditional rituals, and a delicious feast featuring both <b>Veg and Non-Veg items</b> for our guests to enjoy!";
+                } else if (q.includes('thalikettu') || q.includes('marriage') || q.includes('ceremony') || q.includes('muhoortham') || q.includes('date') || q.includes('when')) {
+                    responseText = "💍 <b>Wedding Ceremony & Muhoortham:</b><br>• <b>Date:</b> Tuesday, 18th August 2026 (Chingam 2, 1202)<br>• <b>Muhoortham:</b> 10:30 AM to 11:00 AM<br>• <b>Venue:</b> SB Convention Centre, Mullan Bazar, Thrissur.<br>Followed by celebratory lunch!";
+                } else if (q.includes('venue') || q.includes('location') || q.includes('where') || q.includes('map') || q.includes('navigate')) {
+                    responseText = "📍 <b>Venue Details:</b><br>• <b>SB CONVENTION CENTRE</b>, Mullan Bazar, Thrissur.<br>Use the 'Open Navigation' button on Slide 4 or scan the QR code to navigate directly via Google Maps!";
+                } else if (q.includes('dress') || q.includes('wear') || q.includes('attire')) {
+                    responseText = "✨ <b>Dress Code:</b> Traditional Indian / Ethnic Wear (e.g., Kerala Kasavu sarees, Dhotis, Kurta pyjamas, or elegant ethnic attire).";
+                } else if (q.includes('food') || q.includes('lunch') || q.includes('menu')) {
+                    responseText = "🍲 <b>Feast & Dining:</b> A traditional grand lunch will be served immediately following the marriage ceremony! Additionally, the Haldi celebration features both <b>Veg and Non-Veg items</b>.";
+                } else {
+                    responseText = "Thank you for reaching out! 🙏 The wedding of <b>Sivakami & Yadhukrishna</b> is on <b>Tuesday, 18th August 2026</b> at SB Convention Centre, Thrissur (Muhoortham: 10:30 AM - 11:00 AM). Please feel free to ask about venue navigation, Haldi menu, or event timings!";
+                }
+
+                const botMsgDiv = document.createElement('div');
+                botMsgDiv.className = 'flex items-start gap-2 my-2';
+                botMsgDiv.innerHTML = `
+                    <div class="w-6 h-6 rounded-md bg-[#7c2027] text-[#f5e4b7] flex items-center justify-center text-[10px] shrink-0 mt-0.5">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <div class="bg-white border border-rose-100 text-gray-800 p-2.5 rounded-lg shadow-sm max-w-[85%] leading-relaxed font-sans">
+                        ${responseText}
+                    </div>
+                `;
+                chatMessages.appendChild(botMsgDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 500);
+        }
+    </script>
+</body>
+</html>
